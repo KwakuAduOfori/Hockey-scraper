@@ -1,5 +1,6 @@
 from bs4 import BeautifulSoup
 import requests,time, openpyxl
+from openpyxl.styles import Font
 
 URL="https://www.scrapethissite.com/pages/forms/?page_num=1"
 list_of_dictionaries_info=[]
@@ -64,19 +65,20 @@ for i in range(1,max_limit+1):
 
 
 dict_keys=list(list_of_dictionaries_info[0].keys())
-counter=0
 
+#This counter will be used to access the values in the list of dictionaries
+counter=0
+font_headers=Font(size=20, bold=True)
 for i in range(0, len(dict_keys)):
     sheet.cell(row=1, column=i+1).value=dict_keys[i]
+    sheet.cell(row=1, column=i+1).font=font_headers #Setting the font for each cell in the header row
 
-
-for i in range(2, len(list_of_dictionaries_info)+2): #Handles change in row
-    for j in range(0,len(dict_keys)): #Handles updates in columns
-        sheet.cell(row=i, column=j+1).value=list_of_dictionaries_info[counter][dict_keys[j]]
-    counter+=1
-
-
-
+# There was an easier way, after I spent  a while on the logic in the previous commit,
+# sheet.append() takes a whole list and writes it as one row.
+# It goes below the last used row, or on row 1 if the sheet is empty.
+for item in list_of_dictionaries_info:
+        sheet.append(list(item.values()))
+sheet.freeze_panes="A2"
 
 
 
