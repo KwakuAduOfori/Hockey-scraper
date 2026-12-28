@@ -1,8 +1,10 @@
 from bs4 import BeautifulSoup
-import requests,time
+import requests,time, openpyxl
 
 URL="https://www.scrapethissite.com/pages/forms/?page_num=1"
 list_of_dictionaries_info=[]
+wb=openpyxl.Workbook()
+sheet=wb.active
 
 #Use bs4 to create a soup, to retrieve the maximum number of pages
 max_response=requests.get(URL)
@@ -53,10 +55,29 @@ for i in range(1,max_limit+1):
                 "ot_losses": team_ot_losses,
                 "win_rate(%)": team_wins_percentage,
                 "goals_for": team_goals_for,
+
                 "goals_against": team_goals_against,
                 "plus_minus": team_plus_minus,
             }
             )
     time.sleep(1)
-print(len(list_of_dictionaries_info))
 
+
+dict_keys=list(list_of_dictionaries_info[0].keys())
+counter=0
+
+for i in range(0, len(dict_keys)):
+    sheet.cell(row=1, column=i+1).value=dict_keys[i]
+
+
+for i in range(2, len(list_of_dictionaries_info)+2): #Handles change in row
+    for j in range(0,len(dict_keys)): #Handles updates in columns
+        sheet.cell(row=i, column=j+1).value=list_of_dictionaries_info[counter][dict_keys[j]]
+    counter+=1
+
+
+
+
+
+
+wb.save("hockey_key_information.xlsx")
