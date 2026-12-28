@@ -37,3 +37,6 @@ Also, it got to a point where the loop ran fine but the last page did not show. 
 
 I am going on to learn how to use Excel in my code.
 After my studies, I will put the extracted data from this program into a readable spreadsheet.
+
+## Present Day
+The program is now able to write the scraped data into an excel file from a list of dictionaries.
